@@ -41,3 +41,34 @@ top_languages = sorted(language_counts.items(),
 
 for language, count in top_languages[:10]:
     print(language, count)
+
+# Analyze movie ratings
+ratings = []
+
+with open("data/movies_cleaned.csv", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        try:
+            rating = float(row["vote_average"])
+            vote_count = float(row["vote_count"])
+
+            if 0 <= rating <= 10 and vote_count > 0:
+                ratings.append(rating)
+
+        except ValueError:
+            continue
+
+if ratings:
+    print("\nMovie rating analysis:")
+    print("Average rating:", round(sum(ratings) / len(ratings), 2))
+    print("Highest rating:", max(ratings))
+    print("Lowest rating:", min(ratings))
+
+    high_rated = 0
+
+    for rating in ratings:
+        if rating >= 8:
+            high_rated += 1
+
+    print("Number of movies rated 8 or above:", high_rated)
